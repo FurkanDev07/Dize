@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Dize/FileStore.cs" Link="FileStore.cs" />
+    <Compile Include="../Dize/MediaFiles.cs" Link="MediaFiles.cs" />
+    <Compile Include="../Dize/LocalSite.cs" Link="LocalSite.cs" />
+    <Compile Include="../Dize/TerminalProcess.cs" Link="TerminalProcess.cs" />
+    <Compile Include="../Dize/DevelopmentSessions.cs" Link="DevelopmentSessions.cs" />
+    <Compile Include="../Dize/PythonTools.cs" Link="PythonTools.cs" />
+    <Compile Include="../Dize/PythonServer.cs" Link="PythonServer.cs" />
+    <EmbeddedResource Include="../Dize/PythonSite.py" LogicalName="Dize.PythonSite.py" />
+  </ItemGroup>
+</Project>

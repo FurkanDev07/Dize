@@ -1,0 +1,7 @@
+{
+  "name": "palet-studio",
+  "version": "1.0.0",
+  "description": "Gün batımından ilham alan beş renk",
+  "private": true,
+  "type": "module"
+}
