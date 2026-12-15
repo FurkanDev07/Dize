@@ -1,0 +1,225 @@
+﻿Dize 1.2.1  |  Metin ve kod düzenleyici
+Windows 10 / 11 • x64 • Türkçe
+
+HAZIR UYGULAMA NEREDE?
+Tam projeyi indirdiyseniz releases\v1.2.1 klasöründeki
+Dize-v1.2.1-Windows-x64.zip dosyasını çıkarın.
+Bu metnin yanında Dize.exe varsa doğrudan başlayabilirsiniz.
+
+1.2.1 İLE GELENLER
+• Sunucular açıldığında kurulu Python 3 ve http.server denetimi
+• Yorumlayıcı sürümü ve tam yolu, yeniden tarama ve python.exe seçimi
+• Yerel Python HTTP önizlemesi ve seçilen .py sunucu dosyasını çalıştırma
+
+KORUNAN 1.2.0 ÖZELLİKLERİ
+• Tını ile aynı grafit/yeşil görünüm, uyumlu gündüz teması ve simge
+• Windows’ta metin ve kod dosyaları için varsayılan uygulama seçimi
+
+KORUNAN 1.1.0 ÖZELLİKLERİ
+• Ayrı sekmelerde görsel ve video önizlemesi, görsel yakınlaştırma ve kaydırma
+• Alt panelde etkileşimli CMD ve Windows PowerShell oturumları
+• Yerleşik statik sunucu ve özel komutla başlatılan geliştirme sunucuları
+
+BAŞLARKEN
+1. ZIP’i açıp “Tümünü ayıkla”yı seçin.
+2. Çıkardığınız klasörde Dize.exe’yi çalıştırın. Gereksinimler için README.md’ye bakın.
+3. Ctrl+N ile yeni bir metin yazın. Ctrl+O ile dosya açın veya Dosya → Klasör aç
+   ile bir proje seçin. Dosya ve klasörleri pencereye de bırakabilirsiniz.
+4. Ctrl+S kaydeder. Yeni bir belgede veya gömülü örnekte önce konum sorulur.
+
+AYARLAR VE VARSAYILAN UYGULAMA  •  Ctrl+,
+• Sol alttaki dişli → Ayarlar → Varsayılan uygulama → Windows’ta ayarla.
+• .txt, .md, .json veya başka bir metin/kod uzantısı için Dize’yi seçin.
+  “Dosya türleri” listesinde 49 uzantı bulunur. Tercihleri sıfırla yalnızca
+  düzenleyici tercihlerini değiştirir, Windows seçiminizi sıfırlamaz.
+• Bu düğme uygulamayı yalnızca mevcut kullanıcının listesine ekler. Windows’un
+  seçimi otomatik değiştirilmez. İstediğiniz uzantıları Windows’ta onaylayın.
+• Genel sayfa açılırsa Windows Ayarları → Uygulamalar → Varsayılan uygulamalar
+  bölümünden uygulama adını veya uzantıyı arayın. Windows 10’da dosya türüne göre
+  seçimi kullanın. Dönünce yenile simgesiyle güncel eşleşmeleri kontrol edin.
+• EXE’yi kalıcı bir klasöre çıkarın. Taşırsanız düğmeye yeni konumdan tekrar
+  basın. Başka bir programa dönmek için Windows’ta o programı seçin.
+• .ts hem TypeScript hem video için kullanılabilir. Windows bir uzantıya tek
+  varsayılan uygulama atar. Diğer kullanım için “Birlikte aç”ı seçin.
+
+İlk açılışta Palet Studio örneği görünür. Soldan farklı dosyalara geçebilir,
+main.js içindeki renk kutularına tıklayarak renkleri değiştirebilirsiniz.
+Bu örnek bellekte açılır. Dosyalarını birlikte düzenlemek için Dosya → Klasör aç
+ile kaynak paketindeki Kaynak\Ornek\palet-studio klasörünü seçin. Boş belgeyle başlamak isterseniz
+sol alttaki Ayarlar’dan “Açılışta örnek projeyi göster” seçeneğini kapatın.
+
+GÖRSEL VE VİDEO
+• Ctrl+O ile bir veya birden çok dosya seçin; sürükleyip bırakabilir veya
+  gezginden de açabilirsiniz. Örnekte assets → daglar.webp ve gun-batimi.webm
+  dosyalarını deneyin. Sekmeye sağ tıklayıp Yanda aç ile kodla birlikte görün.
+• Görsel: Fare tekerleği veya + / − ile yakınlaştırıp uzaklaştırın. Büyütülmüş
+  görseli sürükleyin veya ok tuşlarıyla gezin. 0 pencereye sığdırır, 1 ve yüzde
+  düğmesi gerçek boyutu gösterir. Çift tıklama da ölçek değiştirir. Döndür düğmesi
+  görseli sağa 90° döndürür. Bu işlemler dosyayı değiştirmez.
+• JPEG, PNG/APNG, GIF, WebP, BMP, ICO, SVG ve desteklenen AVIF dosyaları için
+  önizleme vardır. Küçük SVG’lerde (en fazla 8 MiB) Kod / Önizle ile kaynak
+  metnini de düzenleyebilirsiniz. Diğer görseller ve videolar salt okunurdur.
+• Video: Kendi oynatma çubuğuyla sesi ve konumu ayarlayın. Boşluk veya K oynatır
+  ve duraklatır; ← / → 5 saniye atlar, M sesi kapatır veya açar. Sekme değişince
+  video durur. Geri döndüğünüzde son konumdan oynatabilirsiniz.
+• F tam ekranı açar, Esc çıkar. Oynatma WebView2 ve sistemdeki video/ses
+  çözücülerine bağlıdır. Öncelikle MP4 (H.264/AAC) veya WebM (VP8/VP9) kullanın.
+  M4V, OGV, MOV, MKV ve AVI uzantıları tanınır ancak her biçim oynatılamaz.
+  Desteklenmeyen veya hasarlı dosyalarda açıklama gösterilir.
+
+TERMİNAL • WINDOWS
+• Terminal → Yeni CMD veya Yeni PowerShell ile editörün altında oturum açın.
+  Kabuğa komutu yazıp Enter’a basın. Örnek: CMD’de dir, PowerShell’de Get-Location.
+  Proje klasörü varsa oturum orada, yoksa kullanıcı klasöründe başlar. Gömülü
+  örnek bir disk klasörü değildir. Gezginde bir klasöre sağ tıklayıp o dizinde
+  CMD ya da PowerShell açabilirsiniz.
+• + yeni oturum, yanındaki ok ise kabuk ve klasör seçeneklerini açar. Oturum
+  adına tıklayarak aralarında geçiş yapın. Panelin üst kenarını sürükleyin ya
+  da genişletme okunu kullanın. Silgi görünümü temizler; işlemi durdurmaz.
+• Ctrl+Shift+C seçimi kopyalar, Ctrl+V yapıştırır. Çok satırlı yapıştırmada
+  onay istenir. Seçim yokken Ctrl+C çalışan programa kesme sinyali gönderir.
+  Terminal odaktayken çoğu düzenleme kısayolu doğrudan kabuğa gider.
+  Python sunucu çıktısı salt okunurdur; Sunucular → Durdur ile sonlandırın.
+• X veya Ctrl+J yalnızca paneli gizler. Bir oturumu kapatmak için exit yazın
+  ya da çöp kutusuna tıklayın. Çalışan oturumlarla çıkarken onay istenir.
+  Bu pencerede aynı anda en çok 12 terminal ve sunucu oturumu çalışabilir.
+• Komutlar gerçek kullanıcı izinlerinizle çalışır. Dize bir proje açıldığında
+  kendiliğinden komut çalıştırmaz. Yalnızca güvendiğiniz komut ve projeleri
+  çalıştırın. CMD /d, Windows PowerShell ise -NoLogo -NoProfile ile başlar.
+
+SUNUCULAR • WINDOWS
+1. Dosya → Klasör aç ile proje dizinini seçin. Örnek için ZIP’ten ayıkladığınız
+   Kaynak\Ornek\palet-studio klasörünü kullanabilirsiniz.
+2. Terminal → Sunucu başlat veya Ctrl+Shift+J → Sunucu başlat’ı seçin.
+3. Python: Kurulu bir Python 3.8+ bulunursa sürümünü ve yolunu görürsünüz.
+   Dize, etkin ortamı, PATH’i, py -3 başlatıcısını ve Windows kurulumlarını
+   denetler. Python kurulmaz, indirilmez ve sistem ayarları değiştirilmez.
+   • Python seç / Değiştir: Güvendiğiniz python.exe dosyasını seçin. Örneğin
+     proje ortamı için .venv\Scripts\python.exe. Seçim bu pencereye özgüdür.
+     Yeni seçim, açık sunucuları değiştirmez. Yeniden başlatma o sunucunun
+     ilk yorumlayıcısını kullanır. Ortam değiştirmek için yeni sunucu açın.
+   • Yenile simgesi: Otomatik algılamayı tekrar çalıştırır. Yeni kurduğunuz
+     Python görünmüyorsa programı yeniden açın veya python.exe’yi seçin.
+     Resmî indirme: https://www.python.org/downloads/windows/
+   • HTTP önizlemesi: Proje klasöründe index.html varsa boş bir port seçip
+     Başlat’a basın. İlk öneri 8000’dir. Bu özellik Python’un standart
+     http.server modülüyle çalışır. Web dosyalarını yalnız bu bilgisayarda,
+     salt okunur sunar. Dizin listeleme ve .py dosyası çalıştırma yoktur.
+   • Python dosyası (.py): Başlatma türünü değiştirip proje içindeki sunucu
+     betiğini seçin. Başlat’a basınca betik seçtiğiniz Python ile proje kökünde
+     çalışır. Dize, HOST=127.0.0.1 ve PORT=<seçtiğiniz port> ortam değişkenlerini
+     yalnızca o işleme iletir. Betik bu değerleri kullanmalıdır. Gerçekte
+     bağlanılacak adresi ve portu betik belirler. Sadece güvendiğiniz dosyaları
+     çalıştırın. Gereken ek paketler seçilen Python ortamında kurulu olmalıdır.
+   • Deneme: Kaynak\Ornek\palet-studio klasörünü açın. Python dosyası olarak
+     sunucu.py seçip çalıştırın. Yerel adreste sürüm ve port bilgisi görünür.
+   • “Port bekleniyor” sürerse terminal simgesinden çıktıyı kontrol edin.
+     Betiğin aynı portta çalıştığından ve kapanmadığından emin olun. Port
+     doluysa boş bir port seçin. Çıktıyı görmek için kabuk açmanız gerekmez.
+4. Statik site: Klasörü ve boş bir portu seçip Başlat’a tıklayın. Bu seçenek
+   ek kurulum gerektirmez. Yalnızca 127.0.0.1 üzerinde, web dosyalarını salt
+   okunur olarak sunar. Ana sayfa index.html’dir. Dizin listeleme yoktur.
+   Yalnızca paylaşmak istediğiniz dosyaların bulunduğu klasörü seçin.
+5. Özel komut: Örneğin Vite kullanan ve bağımlılıkları yüklü bir projede CMD
+   ile npm run dev -- --host 127.0.0.1 --port 5173 çalıştırabilirsiniz. Port
+   alanına da 5173 yazın. Kabuk ve komut seçilebilir. Node.js, npm gibi proje
+   araçlarını ayrıca kurmanız gerekir. Özel komutun hangi adres ve porta
+   bağlanacağını Dize değil, çalıştırdığınız araç belirler. Dize yalnızca seçilen
+   127.0.0.1 portunu izler. Hazır değilse terminal simgesinden çıktıyı inceleyin.
+6. Çalışıyor görünce adrese tıklayıp siteyi varsayılan tarayıcıda açın. Statik
+   sitede kaydettikten sonra tarayıcıyı yenileyin. Sunucular’dan yeniden başlatın
+   veya Durdur’a tıklayın. Dize yalnızca kendi başlattığı oturumları yönetir.
+   Kapatma sırasında çalışan alt işlemler de sonlandırılır. Manuel terminalde
+   başlattığınız sunucuyu yine aynı terminalde Ctrl+C ile sonlandırabilirsiniz.
+
+DÜZENLEME
+• Gezgin: Klasörleri açıp daraltın. Dosya adı veya sekme üzerinde sağ tıklayarak
+  ek işlemlere ulaşın. Sürükleyerek sekmeleri sıralayın, orta tıklayarak kapatın.
+• Arama: Ctrl+F ve Ctrl+H geçerli dosyada çalışır. Büyük/küçük harf, tam sözcük
+  ve düzenli ifade seçeneklerini kullanabilirsiniz. Ctrl+Shift+F ise açık dosyaları
+  ve proje klasöründeki metinleri tarar. Sonuca tıklayınca ilgili satıra gider.
+• Düzenleyiciyi böl: Sekmelerin sağındaki iki sütun simgesine basın. Odaktaki
+  bölme için bir sekme seçin. Her iki bölmede aynı belgeyi de açabilirsiniz.
+• Değişiklikler: Sol çubuktaki üçüncü simgeyi açıp bir dosyaya tıklayın. Son
+  kayıtla düzenlenen metin karşılaştırılır. Esc ile düzenlemeye dönün.
+• Ana hat, desteklenen belgelerde başlıca tanım ve başlıklara götürür. Yer imleri
+  sekme açıkken korunur. Alt çubuktan dil, girinti, kodlama ve satır sonunu seçin.
+• Monaco Editor, pek çok dil için renklendirme sağlar. Tamamlama, biçimlendirme
+  ve sorun bildirimi gibi özellikler dile bağlıdır. JS, TS, HTML, CSS ve JSON
+  için dil hizmetleri pakete gömülüdür. Dil derleyicileri ve eklenti pazarı
+  pakete dahil değildir.
+
+SIK KULLANILAN KISAYOLLAR
+Ctrl+N           Yeni dosya             Ctrl+S          Kaydet
+Ctrl+O           Dosya aç               Ctrl+Shift+S    Farklı kaydet
+Ctrl+K, O        Klasör aç              Ctrl+Alt+S      Tümünü kaydet
+Ctrl+W           Sekmeyi kapat          Ctrl+Tab        Sonraki sekme
+Ctrl+P           Dosyaya git            Ctrl+Shift+P    Komut paleti
+Ctrl+F / Ctrl+H  Bul / Değiştir         Ctrl+Shift+F    Projede ara
+Ctrl+G           Satıra git             Ctrl+Shift+O    Simgeye git
+Ctrl+F2          Yer imi aç/kapat       F4              Sonraki yer imi
+Ctrl+B           Kenar çubuğu           Ctrl+\          Düzenleyiciyi böl
+Alt+Z            Satır kaydırma         Alt+Shift+F     Belgeyi biçimlendir
+F11              Odak modu              Ctrl+,          Ayarlar
+Ctrl+Shift+M     Sorunlar               Ctrl+K, S       Klavye kısayolları
+Ctrl+J           Alt panel              Ctrl+Shift+J    Sunucular
+Ctrl+`           Terminal               Ctrl+Shift+`    Yeni terminal
+
+“Ctrl+K, O” için Ctrl+K’ye basıp bırakın, sonra O’ya basın.
+Terminalin ` kısayolu, fiziksel klavyede 1 tuşunun solundaki tuştur.
+Klavye düzeninizde bu kısayol çalışmazsa Terminal menüsünü kullanın.
+
+DOSYA GÜVENLİĞİ VE SINIRLAR
+• Otomatik kayıt yoktur. Kaydedilmemiş sekme bir noktayla işaretlenir. Kapatma
+  sırasında Kaydet, Kaydetme ve İptal seçenekleri sunulur.
+• Dosya başka bir uygulamada değiştiyse normal kayıtta çakışma uyarısı çıkar.
+  İki sürümü de saklamak için “Farklı kaydet”i seçin. Diskteki sürümü geri almak
+  için Dosya → Dosyayı yeniden yükle komutunu kullanın.
+• UTF-8 (BOM ile veya olmadan), BOM içeren UTF-16 LE/BE, Windows-1254 (Türkçe)
+  ve LF/CRLF satır sonları desteklenir. Karışık satır sonları tek türe dönüşür.
+  Geçerli UTF-8 olmayan eski metinlerde Windows-1254 denenir. Kodlamanın doğru
+  göründüğünü kontrol edin. Emin değilseniz ayrı bir kopyaya kaydedin.
+• Metin sınırı dosya başına 8 MiB’dir. Görsel/video akışlarına uygulanmaz.
+  Bir defada en fazla 32 dosya ve bir proje klasörü açın. Gezgin bir klasörde
+  en fazla 5.000 öğe listeler. Bağlantılar,
+  .git, .svn, .hg ve node_modules klasörleri dizin ağacında izlenmez.
+• Proje araması, açık olmayan 1 MiB üstü veya ikili dosyaları atlar. 800 dosya,
+  400 eşleşme, 380 klasör ve yaklaşık 24 milyon karakter sınırları vardır.
+  Klasör değiştiğinde Dosyalar → … → Klasörü yenile ile listeyi güncelleyin.
+• Düzenleyici dosyalarınızı yerel olarak işler. Başlattığınız komutlar ve
+  sunucular ise ağ kullanabilir veya dosyalarınızda değişiklik yapabilir.
+  Görünüm tercihleri %LOCALAPPDATA%\Dize\WebView2 profilinde saklanır.
+
+SİSTEM
+Windows 10 / 11 x64 kullanın. Terminal özelliği ve özel sunucu komutları için
+Windows 10 1809 veya üstü (ConPTY) gerekir. Güncel Windows sürümü önerilir.
+ÇALIŞTIRMA GEREKSİNİMLERİ
+Yayın ZIP’inin içindeki README.md hangi türün hazırlandığını belirtir.
+• .NET dahil: ayrıca .NET kurmanız gerekmez.
+• Ortak .NET: Microsoft .NET 10 Desktop Runtime x64 gerekir. Windows için
+  “.NET Desktop Runtime → x64” seçin; SDK yalnızca geliştirmek içindir.
+  https://dotnet.microsoft.com/download/dotnet/10.0
+
+İlk açılış birkaç saniye sürebilir.
+Bu sürüm dijital olarak imzalanmamıştır. Güncel Microsoft Edge WebView2 Runtime
+gerekir. Genellikle sistemde hazırdır. Eksikse Microsoft’un resmî sayfasından
+Evergreen Runtime’ı yükleyin:
+https://developer.microsoft.com/microsoft-edge/webview2/#download-section
+
+TARAYICI SÜRÜMÜ (KAYNAK PAKETİNDE)
+Tarayıcıda editör ile medya sekmelerini deneyebilirsiniz. Terminal, Python algılama,
+yerel sunucular ve Windows dosya ilişkileri masaüstü uygulamasına özeldir.
+Kaynak\Dize\Assets\Dize.html dosyasını güncel Chrome veya Edge’de açabilirsiniz.
+Arayüz, simgeler, yazı tipleri ve kod düzenleyicisi aynı dosyadadır. Dosya sistemi
+izni desteklenmeyen tarayıcılarda Kaydet, özgün dosyayı değiştirmeden bir kopya
+indirir. Gömülü önizlemeler dosyaya yazmayı engelleyebilir. Bu durumda HTML’yi
+indirip kendi penceresinde açın. Bazı kısayolları tarayıcı kendisi kullanır.
+
+KAYNAK PAKETİ
+releases\v1.2.1          Hazır Windows ZIP’i ve SHA-256 özeti
+Kaynak\Dize.sln          C# çözümü
+Kaynak\Arayuz            Arayüz ve derleme kaynakları
+Kaynak\Ornek             Palet Studio örnek dosyaları
+Kaynak\Testler           Dosya, medya, sunucu ve terminal sınamaları
+Kaynak\DERLEME.txt       Yeniden derleme ve doğrulama notları
+Lisanslar                Bileşen lisansları ve bildirimler

@@ -1,0 +1,37 @@
+﻿Dize 1.2.1 • Üçüncü taraf bileşenleri
+
+Windows sürümü
+• Microsoft .NET / Windows Desktop 10.0.16, win-x64
+• Microsoft.Web.WebView2 SDK 1.0.3650.58 (Core, WinForms, yükleyici)
+  Microsoft Edge WebView2 Runtime bu dağıtımın bir parçası değildir.
+• CMD, Windows PowerShell ve ConPTY Windows bileşenleridir. Kabuklar,
+  Node.js, Python ve sunucu araçları bu ZIP ile yeniden dağıtılmaz.
+• Statik site seçeneği C# ve .NET kullanır. Python seçeneği için Dize’ye ait
+  PythonSite.py önizleme kodu gömülüdür. Python yorumlayıcısı ve standart
+  kitaplığı dağıtıma dahil değildir; bilgisayardaki kurulum kullanılır.
+• Palet Studio için üretilen özgün WebP görseli ve sessiz WebM (VP9) örneği
+  Kaynak\Ornek klasöründedir. Bir video çözücü paketiyle birlikte dağıtılmaz.
+
+Arayüz ve derleme araçları
+• @fontsource-variable/inter 5.3.2
+• @fontsource-variable/jetbrains-mono 5.3.1
+• @types/trusted-types 2.0.7
+• @vscode/diff 0.0.2-145
+• @xterm/addon-fit 0.11.0
+• @xterm/xterm 6.0.0
+• dompurify 3.4.17
+• esbuild 0.28.2
+• fflate 0.8.2
+• lucide-static 0.540.0
+• marked 14.0.0
+• monaco-editor 0.58.0
+
+xterm.js terminal emülatörü ve FitAddon MIT lisanslıdır. Kaynak ve bildirimler:
+https://github.com/xtermjs/xterm.js · Arayuz/xterm-LICENSE.txt ve
+Arayuz/xterm-addon-fit-LICENSE.txt. Arayuz/NOTICES.txt dosyasına da bakın.
+
+Monaco paketinde yer alan ek bildirimler, simge yazı tipi ve TypeScript
+bileşenleri için Arayuz alt klasörüne bakın. Monaco Editor Microsoft tarafından
+MIT lisansıyla yayımlanır. Dize bağımsız bir uygulamadır. Visual Studio Code'un
+resmî bir sürümü veya eklentisi değildir. Paket, VS Code markasını veya logosunu
+kullanmaz; Dize'nin arayüzü ve uygulama simgesi bu proje için oluşturulmuştur.

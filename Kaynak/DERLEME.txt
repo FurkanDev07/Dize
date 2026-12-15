@@ -1,0 +1,146 @@
+﻿Dize 1.2.1  •  Windows x64  |  Derleme notları
+
+Kullanmak için derleme gerekmez. Hazır sürüm: ..\releases\v1.2.1\
+Dize-v1.2.1-Windows-x64.zip
+
+KAYNAKTAN TEK EXE
+PowerShell’i bu belgenin bulunduğu Kaynak klasöründe açın. Kilit dosyaları
+Release / win-x64 ve .NET SDK 10.0.405 ile sınandı. İlk derlemede NuGet
+bağımlılıkları için internet gerekir.
+https://dotnet.microsoft.com/download/dotnet/10.0
+
+  dotnet publish .\Dize\Dize.csproj -c Release -p:RuntimeIdentifier=win-x64 --self-contained true -p:RestoreLockedMode=true -o .\Yayin
+
+Çıktı: Yayin\Dize.exe. Bu komut .NET’i dahil eder. Ortak .NET hedefi için
+--self-contained false ve -p:EnableCompressionInSingleFile=false kullanın.
+SDK yükseltirseniz bağımlılık değişikliklerini ve packages.lock.json dosyasını
+ayrıca inceleyin. SDK, çalıştırma paketine dahil değildir.
+
+HAZIR YAYIN ZIP’İ VE DOĞRULAMA (isteğe bağlı)
+Proje köküne, yani Kaynak’ın bir üst klasörüne geçin. Python 3.10+ ile:
+
+  python tools/release.py --verify       Yayımlanmış ZIP ve SHA-256 denetimi
+  python tools/release.py                .NET dahil → Yayin/tam
+  python tools/release.py --shared       Ortak .NET → Yayin/ortak
+
+Betik ZIP’e EXE, README.md, BENI OKU.txt, Lisanslar ve SHA256SUMS.txt ekler.
+Yeni konum için --out, var olan çıktıyı değiştirmek için --replace kullanın.
+
+Dize\Assets\Dize.html hazırdır. Yalnızca C# için Node gerekmez. Windows
+sürümünde güncel WebView2 Evergreen Runtime gerekir. HTML sürümü Windows
+kaydına erişemez. Arayüzü de yenilemek için proje kökünde python tools/release.py
+--ui kullanabilirsiniz. Aşağıdaki diğer komutlar Kaynak klasöründendir.
+
+ARAYÜZÜ YENİDEN ÜRETME
+Arayuz kaynaklarını veya gömülü örneği değiştirirseniz önce Node.js ve npm ile:
+
+  Set-Location .\Arayuz
+  npm ci --ignore-scripts
+  npm run build
+  Set-Location ..
+
+Bu adım Dize\Assets\Dize.html dosyasını yeniden yazar. Bağımsız HTML’yi tarayıcıda
+açıp kontrol edebilirsiniz. Değişikliklerin EXE’ye girmesi için ardından “Kaynaktan tek EXE” adımını
+tekrarlayın. Dize.ico önceden üretilmiştir. Logo, Arayuz\src\logo.svg içindedir.
+
+OTOMATİK TESTLER
+.NET 10 SDK ile, WebView2 veya Windows gerektirmeden:
+
+  dotnet run --project .\Testler\DosyaTestleri.csproj
+
+Testler kendi geçici klasörünü oluşturur ve kullanımdan sonra temizler. Kimlikler,
+klasör filtreleme, Türkçe metin, sürüm çakışması, açık sekmeleri koruma, yeni dosya,
+yeniden yazma, silinmiş dosya, boyut denetimleri, akış aralıkları ve URL iptali
+kapsanır. Varsayılan 49 denetim Python gerektirmez. HTTP testleri yalnızca
+127.0.0.1 üzerinde geçici portlar kullanır; dış ağa veya WebView2’ye çıkmaz.
+
+Kurulu Python 3.8+ ile sunucu testlerini de çalıştırmak için (86 denetim):
+
+  dotnet run --project .\Testler\DosyaTestleri.csproj -c Release -- --python
+
+Ek 37 denetim: otomatik/elle seçilmiş yorumlayıcı, eksik aday, erişim anahtarları,
+proje dışı betik reddi, gerçek HTTP, HEAD, Türkçe yol, dolu port, yeniden başlatma,
+HOST/PORT, betik çıktı ve hata kanalları, alt işlemin kapanması. Python 3.13.18
+ile .NET 10’da; Windows CPython 3.13.15 ile Wine 10’da sınandı. Windows test
+iş akışı da --python seçeneğini kullanır. Python yorumlayıcısı EXE’ye katılmaz.
+
+PythonSite.py proje kaynağıdır; .NET bunu sabit bir gömülü kaynak olarak alır.
+Değiştirirseniz EXE’yi yeniden derleyin. Node yalnızca arayüzü veya Palet Studio
+örneğini değiştirdiğinizde gerekir. Python dosyası modunda kullanıcı tarafından
+seçilen .py normal ortamıyla çalışır. HTTP modunda -I -S ile yalıtılmış standart
+kitaplık kullanılır. Dize ne paket kurar ne de bir etkinleştirme betiği çalıştırır.
+
+Gerçek CMD ve Windows PowerShell testi (isteğe bağlı, Windows 10 1809+):
+
+  dotnet run --project .\Testler\DosyaTestleri.csproj -- --terminal
+
+Bu seçenek ayrıca iki ConPTY oturumu açar; boyut değişikliği ve etkileşimli
+bir aritmetik işlem sonucunu sınar. Komutları çalıştırır ve oturumları kapatır.
+Bu sınama yalnızca --terminal verildiğinde eklenir.
+
+Pencerede kontrol: Kaynak\Ornek\palet-studio’yu açın. assets altındaki WebP’yi
+büyütün ve sürükleyin. WebM’i oynatıp konum değiştirin. Terminal → Yeni CMD ve
+Yeni PowerShell ile birer kabuk açıp aralarında geçin. Sunucular’da Statik site
+başlatın; yerel adrese tıklayın. Durdur dedikten sonra adresin kapandığını ve
+editördeki kaydedilmemiş metnin korunduğunu kontrol edin.
+
+KAYNAK HARİTASI
+Dize\Program.cs          Başlatma ve WebView2 sürüm kontrolü
+Dize\EditorForm.cs       Pencere, sistem diyalogları ve JSON ileti köprüsü
+Dize\EmbeddedSite.cs     Derlenmiş kaynağı yerel sunucu olmadan sunar
+Dize\FileStore.cs        Yetki anahtarları, SHA-256, okuma ve geçici dosyayla kayıt
+Dize\MediaFiles.cs       Dosyaya özgü medya bağlantısı ve bayt aralıkları
+Dize\TerminalProcess.cs  Windows ConPTY, G/Ç kuyrukları, işlem ağacı yönetimi
+Dize\DevelopmentSessions.cs  Oturumlar, port takibi ve yaşam döngüsü
+Dize\LocalSite.cs        Yalnızca yerel statik HTTP sunucusu
+Dize\PythonTools.cs      Python araması, sürüm kontrolü, yorumlayıcı ve .py izinleri
+Dize\PythonServer.cs     Kabuksuz işlem, çıktı, hazır olma ve kapatma
+Dize\PythonSite.py       Standart http.server ile yerel, salt okunur önizleme
+Testler\PythonTests.cs   Gerçek Python 3 ile entegrasyon testleri
+Arayuz\derle.mjs         esbuild paketleyicisi, varlıklar ve sıkıştırılmış işçiler
+Arayuz\src\app.js        Çalışma alanı, sekmeler, paneller ve komutlar
+Arayuz\src\io.js         Disk erişimi, tarayıcı uyumluluğu ve metin kodlaması
+Arayuz\src\engine.js     Çevrimdışı Web Worker sağlayıcısı
+Arayuz\src\editor.js     Monaco, dil modları, temalar ve ana hat
+Arayuz\src\development.js  xterm.js, alt panel ve sunucu yönetimi
+Arayuz\src\python.js      Pencere içindeki Python seçimi ve durum göstergesi
+Arayuz\src\media.js      Görsel yakınlaştırması ve video oynatıcı
+Arayuz\src\extras.css    Medya ve geliştirme panellerinin stilleri
+Arayuz\src\search.js     Klasör taraması ve proje araması
+Arayuz\src\settings.js   Ayarlar, uygulama bilgisi ve lisans penceresi
+Arayuz\src\ui.js         Ortak kullanıcı arayüzü parçaları
+Arayuz\src\shell.html    Uygulama iskeleti
+Arayuz\src\style.css     Görünüm ve farklı pencere boyutları
+Ornek\palet-studio       Uygulama içine alınan düzenlenebilir örnek
+
+DAĞITIM NOTU
+Bu paket .NET SDK 10.0.405 / Microsoft.NETCore.App ve WindowsDesktop 10.0.16,
+WebView2 SDK 1.0.3650.58, Node.js 20.20.2, npm 10.8.2 ile oluşturuldu. Bağımlılık
+sürümleri packages.lock.json ve package-lock.json içinde sabittir. .NET tek EXE’nin
+içeriğini çalışırken kullanıcıya ait geçici bir klasöre açar. Profil dizini
+%LOCALAPPDATA%\Dize\WebView2 konumundadır. Dağıtım dijital imza içermez.
+
+Dosya, medya ve sunucu sınamaları .NET’te çalıştırıldı. Chromium arayüzü, test
+köprüsü aracılığıyla aynı C# oturum koduna ve Wine altındaki Windows Python’a
+bağlandı. Sunucu seçimi, gerçek HTTP istekleri, çıktı ve kapatma sınandı. Yerel
+Windows dosya seçicisi, WebView2 penceresi ve PowerShell uçtan uca denenmedi.
+
+VARSAYILAN UYGULAMA ENTEGRASYONU
+DefaultApps.cs her projenin kendi içindedir. QueryAsync() yalnızca geçerli dosya
+eşleşmelerini AssocQueryString ile denetler. “Windows’ta ayarla” düğmesi
+QueryAsync(configure: true) çağrısını yapar. Komut satırındaki EXE yolu ile
+%1 ayrı ayrı tırnaklıdır. Yazma yalnızca mevcut kullanıcı içindir:
+  HKCU\Software\RegisteredApplications   → Dize
+  HKCU\Software\Dize\Capabilities\FileAssociations
+  HKCU\Software\Classes\Dize.File.<uzantı>
+  HKCU\Software\Classes\.<uzantı>\OpenWithProgids
+Windows 11’de uygulama sayfası, Windows 10’da genel Varsayılan uygulamalar
+sayfası istenir. Windows seçim yapar; UserChoice veya uzantıların varsayılan
+değerleri yazılmaz. Yönetici yetkisi gerekmez. Taşımadan sonra işlemi yenileyin.
+
+DOĞRULAMA SINIRLARI
+Windows x64 çıktısının PE mimarisi, uygulama sürümü, simge, manifest ve .NET
+paketi denetlendi. Gerçek Windows bilgisayarında son kullanıcı onayı içeren
+Varsayılan uygulamalar sayfası denenmedi. Windows’ta bir deneme dosyası seçin,
+ayarlardan uygulamayı listeye ekleyin, uzantıyı onaylayın ve dosyayı çift
+tıklayın. Geri almak için Windows’ta önceki programı seçin. Kod imzası yoktur.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://dize.invalid; media-src blob: https://dize.invalid; connect-src 'none';">
+<meta name="theme-color" content="#191919">
+<title>Dize — Metin ve Kod Düzenleyici</title>
+<link rel="icon" href="FAVICON">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="app">
+  <header id="topBar">
+    <div class="brand-menu row">
+      <button id="brand" data-action="about" title="Dize hakkında"><!--LOGO--><b>Dize</b></button>
+      <button id="mobileMenu" class="btn" data-icon="menu" aria-label="Menü" title="Menü"></button>
+      <nav id="menus" class="row" aria-label="Menü çubuğu"></nav>
+    </div>
+    <div class="navigator row">
+      <div id="arrows" class="row">
+        <button class="btn" data-icon="arrow-left" data-action="back"></button>
+        <button class="btn" data-icon="arrow-right" data-action="forward"></button>
+      </div>
+      <button id="fastOpen" data-action="quick" class="row"><i data-icon="search" data-size="15"></i><span>Dosyaya git…</span><kbd>Ctrl P</kbd></button>
+    </div>
+    <div class="top-controls row">
+      <div class="row layout-buttons">
+        <button class="btn" data-action="sidebar" data-icon="panel-left"></button>
+        <button class="btn" data-action="panel" data-icon="panel-bottom"></button>
+        <button class="btn" data-action="focus" data-icon="maximize-2" data-size="16"></button>
+      </div>
+      <button class="save-button" data-action="save"><i data-icon="save" data-size="15"></i><span>Kaydet</span></button>
+    </div>
+  </header>
+  <main id="work">
+    <nav id="rail" aria-label="Araçlar">
+      <button class="rail-btn" data-icon="files" data-action="files"></button>
+      <button class="rail-btn" data-icon="search" data-action="search"></button>
+      <button class="rail-btn" data-icon="git-compare" data-action="changes"></button>
+      <button class="rail-btn" data-icon="bookmark" data-action="bookmarks"></button>
+      <button class="rail-btn" data-icon="command" data-action="palette"></button>
+      <div class="grow"></div>
+      <button class="rail-btn" data-icon="sun" data-action="theme"></button>
+      <button class="rail-btn" data-icon="settings" data-action="settings"></button>
+    </nav>
+    <div id="shade"></div>
+    <aside id="side" aria-label="Kenar çubuğu">
+      <div id="filesPanel" class="sideview">
+        <div class="side-title row">
+          <h2>Dosyalar</h2>
+          <button class="btn" data-action="new" data-icon="file-plus-2"></button>
+          <button class="btn" data-action="folder" data-icon="folder-open"></button>
+          <button class="btn" id="fileMore" data-icon="ellipsis" title="Dosya işlemleri" aria-label="Dosya işlemleri"></button>
+        </div>
+        <div id="tree" class="scroll grow"></div>
+        <section id="outline">
+          <button class="section-bar row" id="outlineToggle"><i data-icon="chevron-down"></i>Ana hat<span class="grow"></span><i data-icon="list-tree"></i></button>
+          <div class="scroll" id="symbols"></div>
+        </section>
+      </div>
+      <div id="searchPanel" class="sideview" hidden>
+        <div class="side-title row"><h2>Projede ara</h2><button class="btn" id="searchAgain" title="Aramayı yenile" data-icon="refresh-cw"></button><button id="searchClear" class="btn" title="Temizle" data-icon="x"></button></div>
+        <div class="search-field row"><input type="search" id="query" aria-label="Aranacak metin" placeholder="Metin ara" maxlength="512" spellcheck="false" autocomplete="off"><button class="btn" title="Büyük/küçük harfe duyarlı" id="matchCase" data-icon="case-sensitive"></button><button class="btn" title="Tam sözcük" id="matchWord" data-icon="whole-word"></button></div>
+        <div id="searchStatus" class="small" role="status"></div>
+        <div id="results" class="scroll grow"></div>
+      </div>
+      <div id="changesPanel" class="sideview" hidden>
+        <div class="side-title row"><h2>Değişiklikler</h2><button class="btn" data-icon="save-all" data-action="saveAll"></button></div>
+        <div class="scroll grow" id="changeList"></div>
+      </div>
+      <div id="bookmarksPanel" class="sideview" hidden>
+        <div class="side-title row"><h2>Yer imleri</h2><button class="btn" data-icon="bookmark-plus" data-action="mark"></button><button class="btn" data-icon="list-restart" data-action="clearMarks"></button></div>
+        <div class="scroll grow" id="bookmarkList"></div>
+      </div>
+      <div id="resizeSide" class="sash vertical" title="Kenar çubuğunu boyutlandır"></div>
+    </aside>
+    <section id="workspace">
+      <div id="tabStrip" class="row">
+        <div id="tabs" class="row" role="tablist" aria-label="Açık dosyalar"></div>
+        <div id="tabTools" class="row">
+          <button class="btn" data-action="new" data-icon="plus" data-size="19"></button>
+          <button class="btn" data-action="split" data-icon="columns-2"></button>
+          <button class="btn" id="tabMore" data-icon="ellipsis" title="Daha fazla işlem" aria-label="Daha fazla işlem"></button>
+        </div>
+      </div>
+      <div id="editArea">
+        <div id="panes" class="row">
+          <section class="pane" id="pane0"><div class="trail row"></div><div class="editbox"></div></section>
+          <div id="resizeSplit" class="sash vertical" hidden></div>
+          <section class="pane" id="pane1" hidden><div class="trail row"></div><div class="editbox"></div></section>
+        </div>
+        <div id="comparison" hidden>
+          <div class="trail row"><i data-icon="git-compare"></i><span id="diffTitle"></span><span class="grow"></span><button class="btn" id="diffPrev" data-icon="chevron-up" title="Önceki değişiklik"></button><button class="btn" id="diffNext" data-icon="chevron-down" title="Sonraki değişiklik"></button><button class="btn" id="diffClose" data-icon="x" title="Düzenleyiciye dön"></button></div>
+          <div id="diffBox"></div>
+        </div>
+        <div id="welcome" hidden>
+          <div class="welcome-wrap">
+            <div class="welcome-logo row"><span id="logoBig"></span><h1>Dize</h1></div>
+            <button class="welcome-item" data-action="new"><i data-icon="file-plus-2"></i>Yeni dosya<kbd>Ctrl N</kbd></button>
+            <button class="welcome-item" data-action="open"><i data-icon="file-up"></i>Dosya aç<kbd>Ctrl O</kbd></button>
+            <button class="welcome-item" data-action="folder"><i data-icon="folder-open"></i>Klasör aç<kbd>Ctrl K, O</kbd></button>
+            <button class="welcome-item" data-action="example"><i data-icon="folder-code"></i>Örnek projeyi aç</button>
+          </div>
+        </div>
+        <div id="loading"><span class="spinner"></span><span>Dize açılıyor…</span></div>
+      </div>
+      <section id="diagnostics" hidden>
+        <div id="resizeBottom" class="sash horizontal"></div>
+        <div class="row panel-title">
+          <div id="bottomNav" class="row" role="tablist" aria-label="Alt panel">
+            <button class="row bottom-tab" data-bottom="terminal" role="tab"><i data-icon="square-terminal" data-size="15"></i>Terminal<span id="terminalRunning" hidden></span></button>
+            <button class="row bottom-tab" data-bottom="servers" role="tab"><i data-icon="server" data-size="14"></i>Sunucular<span class="count" id="serverCount" hidden></span></button>
+            <button class="row bottom-tab" data-bottom="issues" role="tab">Sorunlar<span class="count" id="problemCount">0</span></button>
+          </div>
+          <span class="grow"></span>
+          <div class="row" id="panelTools"></div>
+          <button class="panel-control" id="enlargePanel" data-icon="chevron-up" title="Paneli genişlet"></button>
+          <button class="btn" id="closeBottom" data-icon="x" title="Paneli kapat (Ctrl+J)"></button>
+        </div>
+        <div id="terminalPane" class="grow" hidden><div id="terminalHome"></div></div>
+        <div id="serversPane" class="scroll grow" hidden></div>
+        <div id="issues" class="scroll grow" hidden></div>
+      </section>
+    </section>
+  </main>
+  <footer id="status" class="row">
+    <button class="workspace-badge" data-action="folder" id="folderBadge"></button>
+    <button data-action="problems" id="report"></button>
+    <button data-action="terminal" id="terminalBadge" data-icon="square-terminal" data-size="14"></button>
+    <button data-action="servers" id="serverBadge" data-icon="server" data-size="14"></button>
+    <span class="grow"></span>
+    <span id="mediaInfo" class="row ell" hidden></span>
+    <button id="pos" data-action="goto"></button>
+    <button id="indent" data-action="indent"></button>
+    <button id="encoding" data-action="encoding"></button>
+    <button id="eol" data-action="eol"></button>
+    <button id="language" data-action="language"></button>
+    <button id="wordwrap" data-action="wrap" data-icon="wrap-text"></button>
+  </footer>
+</div>
+<div id="drop" hidden><div><i data-icon="folder-input" data-size="40"></i>Açmak için buraya bırakın</div></div>
+<div id="notice" aria-live="polite"></div>
+<div id="menuPopup" class="scroll" role="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<template id="notices"><pre><!--NOTICES--></pre></template>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
